@@ -93,12 +93,11 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.1;
 
 /* ===== Contacto ===== */
 .contacto {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2.5rem clamp(2rem, 6vw, 5rem);
   max-width: 76rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) var(--margen);
 }
 .contacto-intro p { margin: 1rem 0 1.75rem; font-size: 1.4rem; }
-.formulario { grid-column: 2; grid-row: 1 / span 2; }
 .formulario h3 { margin-bottom: 1.25rem; font-size: 1.4rem; font-weight: 700; line-height: 1.25; color: var(--bosque); }
 .campo { margin-bottom: 1.1rem; }
 .campo label { display: block; margin-bottom: .25rem; font-weight: 700; font-size: 1.125rem; }
@@ -116,11 +115,12 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.1;
 .estado { min-height: 1.5em; margin-top: .75rem; font-weight: 700; color: var(--verde); }
 .estado-error { color: var(--error); }
 
-.mapa p { margin-bottom: .6rem; font-weight: 700; }
-.mapa iframe { display: block; width: 100%; height: 20rem; border: 0; border-radius: 4px; background: var(--hoja); }
-
 /* ===== Pie ===== */
-.pie { padding: 1.75rem var(--margen); text-align: center; background: var(--bosque); color: var(--blanco); }
+.pie { padding: 2rem var(--margen); text-align: center; background: var(--bosque); color: var(--blanco); }
+.pie-derechos { margin-top: .5rem; font-size: 1.0625rem; color: var(--hoja); }
+.pie-autor { margin-top: 1rem; font-size: .9375rem; color: #a9c4b4; }
+.pie-autor a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pie-autor a:hover { color: var(--blanco); }
 
 /* ===== Celular ===== */
 @media (max-width: 800px) {
@@ -131,8 +131,6 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.1;
   .hero-foto { height: auto; min-height: 0; aspect-ratio: 1; }
   .hero .boton, .contacto-intro .boton { width: 100%; }
   .sobre, .contacto { grid-template-columns: minmax(0, 1fr); }
-  .contacto { grid-template-rows: none; }
-  .formulario { grid-column: auto; grid-row: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
