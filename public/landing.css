@@ -116,11 +116,23 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.1;
 .estado-error { color: var(--error); }
 
 /* ===== Pie ===== */
-.pie { padding: 2rem var(--margen); text-align: center; background: var(--bosque); color: var(--blanco); }
-.pie-derechos { margin-top: .5rem; font-size: 1.0625rem; color: var(--hoja); }
-.pie-autor { margin-top: 1rem; font-size: .9375rem; color: #a9c4b4; }
-.pie-autor a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.pie-autor a:hover { color: var(--blanco); }
+.pie {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem;
+  padding: 1.75rem var(--margen); font-size: 1.0625rem; background: var(--bosque); color: var(--blanco);
+}
+.pie-derechos { color: var(--hoja); }
+.pie-autor { font-size: .9375rem; color: #a9c4b4; }
+.pie a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pie a:hover { color: var(--blanco); text-decoration-thickness: 2px; }
+
+/* Notebook chica y tablet: el pie un punto más chico para que entre en una sola fila. */
+@media (max-width: 1150px) {
+  .pie { font-size: .9375rem; column-gap: 1.25rem; }
+  .pie-autor { font-size: .875rem; }
+}
+@media (max-width: 980px) {
+  .pie { justify-content: center; }
+}
 
 /* ===== Celular ===== */
 @media (max-width: 800px) {
@@ -131,6 +143,7 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.1;
   .hero-foto { height: auto; min-height: 0; aspect-ratio: 1; }
   .hero .boton, .contacto-intro .boton { width: 100%; }
   .sobre, .contacto { grid-template-columns: minmax(0, 1fr); }
+  .pie { flex-direction: column; align-items: center; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
